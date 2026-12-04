@@ -13,7 +13,7 @@ using System.Security.Cryptography;
 using System.Threading.Tasks;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(BR_SkateboardArt.Core), "Skateboard Art", "0.2.3", "Rusty")]
+[assembly: MelonInfo(typeof(BR_SkateboardArt.Core), "Skateboard Art", "0.2.6", "Rusty")]
 [assembly: MelonGame("NestedLoop", "BOXROOM")]
 
 namespace BR_SkateboardArt;
@@ -27,7 +27,6 @@ public sealed class Core : MelonMod
         Log = LoggerInstance;
         Directory.CreateDirectory(ArtStore.DirectoryPath);
         HarmonyInstance.PatchAll();
-        LoggerInstance.Msg("Skateboard Art active. Use Alternate Interact on a wall skateboard to edit its artwork.");
     }
 }
 
@@ -325,7 +324,6 @@ public sealed class SkateboardArtController : MonoBehaviour, IPlaceable
         }
         else
         {
-            Core.Log.Msg($"Bound '{name}' to native painter material {materialIndex} on '{targetRenderer?.name}'.");
         }
     }
 
@@ -550,7 +548,6 @@ public sealed class SkateboardArtController : MonoBehaviour, IPlaceable
                 Apply(committed);
             }
 
-            Core.Log.Msg($"Restored skateboard transform: X={committed.offsetX:0.00}, Y={committed.offsetY:0.00}, Zoom={committed.zoom:0.00}.");
         }
         catch (Exception ex)
         {
